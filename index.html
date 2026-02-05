@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBAI Day 2 - Organizing Your Business</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: #000;
+            padding: 40px 20px 20px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            color: #ff4757;
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        .header .meta {
+            color: #888;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .tabs-container {
+            background: #fff;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .tab-button {
+            padding: 15px 25px;
+            background: transparent;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab-button:hover {
+            color: #000;
+            background: #f5f5f5;
+        }
+
+        .tab-button.active {
+            color: #ff4757;
+            border-bottom-color: #ff4757;
+            font-weight: 600;
+        }
+
+        .tab-button .icon {
+            margin-right: 6px;
+        }
+
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #fff;
+            color: #000;
+            min-height: calc(100vh - 200px);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-quote {
+            background: #000;
+            color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.5em;
+            font-style: italic;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-quote .emoji {
+            font-size: 1.5em;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .hero-quote .author {
+            font-size: 0.6em;
+            color: #888;
+            font-style: normal;
+            margin-top: 15px;
+        }
+
+        .framework-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        @media (max-width: 768px) {
+            .framework-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .framework-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid #ff4757;
+        }
+
+        .framework-card h3 {
+            color: #000;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .framework-card .label {
+            display: inline-block;
+            background: #ff4757;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #000;
+            margin: 40px 0 20px 0;
+            font-weight: 700;
+        }
+
+        .subsection-title {
+            font-size: 1.5em;
+            color: #333;
+            margin: 30px 0 15px 0;
+            font-weight: 600;
+        }
+
+        .concept-box {
+            background: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .concept-box strong {
+            color: #000;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .action-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .action-box::before {
+            content: "✓ ";
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .warning-box {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .warning-box strong {
+            color: #c62828;
+        }
+
+        .tool-box {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .tool-box h4 {
+            color: #1976d2;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .example-box {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 3px solid #666;
+        }
+
+        .example-box strong {
+            display: block;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .highlight {
+            background: #ffeb3b;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .horizon-card {
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 5px solid;
+        }
+
+        .horizon-3 {
+            background: #ffebee;
+            border-left-color: #f44336;
+        }
+
+        .horizon-2 {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+        }
+
+        .horizon-1 {
+            background: #e8f5e9;
+            border-left-color: #4caf50;
+        }
+
+        .horizon-card h4 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #fff;
+        }
+
+        th {
+            background: #000;
+            color: #fff;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .checklist {
+            background: #fff;
+            border: 2px solid #ff4757;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .checklist h3 {
+            color: #ff4757;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .checklist-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #ff4757;
+        }
+
+        .checklist-item strong {
+            display: block;
+            color: #000;
+            margin-bottom: 5px;
+        }
+
+        .footer {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        .footer p {
+            margin: 5px 0;
+            color: #888;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #e91e63;
+            font-size: 0.9em;
+        }
+
+        .quote-inline {
+            font-style: italic;
+            color: #666;
+            border-left: 3px solid #ddd;
+            padding-left: 15px;
+            margin: 20px 0;
+        }
+
+        .video-list {
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .video-list h4 {
+            color: #000;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>MBAI Day 2 - Organizing Your Business</h1>
+        <div class="subtitle">MBAI Batch 36 | 05 February 2026 | Enhanced Transcript Analysis</div>
+        <div class="meta">Trainer: Sanjeev Jain | Implementation: Anuj Sharma, Avishek Bose</div>
+    </div>
+
+    <div class="tabs-container">
+        <div class="tabs">
+            <button class="tab-button active" onclick="showTab('overview')">
+                <span class="icon">📋</span> Overview
+            </button>
+            <button class="tab-button" onclick="showTab('foundation')">
+                <span class="icon">🎯</span> The Foundation (WHY)
+            </button>
+            <button class="tab-button" onclick="showTab('goals')">
+                <span class="icon">🚀</span> Strategic Goals (WHAT)
+            </button>
+            <button class="tab-button" onclick="showTab('tracking')">
+                <span class="icon">📊</span> Tracking Systems (HOW)
+            </button>
+            <button class="tab-button" onclick="showTab('compass')">
+                <span class="icon">🧭</span> Business Compass
+            </button>
+            <button class="tab-button" onclick="showTab('ai-tools')">
+                <span class="icon">🤖</span> AI Tools
+            </button>
+            <button class="tab-button" onclick="showTab('action')">
+                <span class="icon">✅</span> Action Items
+            </button>
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- OVERVIEW TAB -->
+        <div id="overview" class="tab-content active">
+            <div class="hero-quote">
+                <span class="emoji">🎯</span>
+                "Without a business plan that unites action, a vision is just a dream. One Team, One Plan."
+                <div class="author">— Day 2 Opening Message</div>
+            </div>
+
+            <h2 class="section-title">📋 THE CORE MESSAGE</h2>
+            <div class="concept-box">
+                <strong>बिना नक्शे के इमारत नहीं बनती</strong>
+                <p>"You cannot build a building without a blueprint"</p>
+                <p style="margin-top: 15px;">Most businesses operate like a car without GPS - team members work hard but don't move toward any meaningful destination. When the captain is in darkness, even the sailors give up.</p>
+            </div>
+
+            <h2 class="section-title">🗺️ The Planning Hierarchy</h2>
+            <div class="framework-grid">
+                <div class="framework-card">
+                    <div class="label">ROOTS</div>
+                    <h3>🌱 BE → DO → HAVE Framework</h3>
+                    <p><strong>ROOTS (BE):</strong> Leadership • Discipline • Culture • Plan<br>
+                    <em>These are what you need to BE</em></p>
+                    <p style="margin-top: 10px;"><strong>DO:</strong> Systems • Processes • SOPs • Meetings<br>
+                    <em>Actions that come from being</em></p>
+                    <p style="margin-top: 10px;"><strong>FRUITS (HAVE):</strong> Autopilot • Team Alignment • Profits<br>
+                    <em>Results you will HAVE</em></p>
+                </div>
+
+                <div class="framework-card">
+                    <div class="label">PPP</div>
+                    <h3>📄 PPP Framework</h3>
+                    <p><strong>P - PURPOSE:</strong> Business Plan & Vision<br>
+                    <em>(Why you exist)</em></p>
+                    <p style="margin-top: 10px;"><strong>P - PEOPLE:</strong> Culture & Team<br>
+                    <em>(Who executes)</em></p>
+                    <p style="margin-top: 10px;"><strong>P - PROCESS:</strong> Automation & Systems<br>
+                    <em>(How it gets done)</em></p>
+                </div>
+            </div>
+
+            <div class="hero-quote" style="font-size: 1.2em; margin-top: 40px;">
+                "We don't rise to the level of our goals, we fall to the level of our systems."
+                <div class="author">— James Clear (Atomic Habits - played during session)</div>
+            </div>
+
+            <h2 class="section-title">🎬 Videos Shown in Session</h2>
+            <div class="video-list">
+                <h4>📺 Key Concepts Reinforced Through Video</h4>
+                <ul>
+                    <li><strong>Atomic Habits Summary</strong> (Hindi) - "Never miss twice" concept</li>
+                    <li><strong>Time Video</strong> - "What are you gonna do today?" life perspective</li>
+                    <li><strong>Shah Rukh Khan</strong> - Law of Attraction personal story</li>
+                    <li><strong>The Secret</strong> - Manifestation and attraction principles</li>
+                    <li><strong>Projector vs Screen</strong> - Creating vs Reacting concept</li>
+                </ul>
+            </div>
+
+            <h2 class="section-title">💡 Key Session Theme</h2>
+            <div class="concept-box">
+                <strong>Systematic before Automatic</strong>
+                <p>Before you can automate your business, you must first systematize what you do every day. Observe your actions, then improve them.</p>
+            </div>
+
+            <h2 class="section-title">📊 What We Covered Today</h2>
+            <div class="framework-grid">
+                <div style="background: #e3f2fd; padding: 25px; border-radius: 8px;">
+                    <h3>Morning Session (3+ hours)</h3>
+                    <ul>
+                        <li>Purpose & Core Values definition</li>
+                        <li>Brand Promise creation</li>
+                        <li>3 Horizons of Growth framework</li>
+                        <li>Quarterly planning system</li>
+                        <li>Critical numbers & drivers</li>
+                        <li>Review rhythm (Daily/Weekly)</li>
+                    </ul>
+                </div>
+                <div style="background: #f3e5f5; padding: 25px; border-radius: 8px;">
+                    <h3>Afternoon Session (3+ hours)</h3>
+                    <ul>
+                        <li>Business Compass deep dive</li>
+                        <li>Daily meeting setup</li>
+                        <li>Jobs & KRA configuration</li>
+                        <li>File upload integration</li>
+                        <li>AI tools demonstration</li>
+                        <li>Data analysis with AI</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOUNDATION TAB -->
+        <div id="foundation" class="tab-content">
+            <h2 class="section-title">🎯 Section 1: Building Your Foundation (THE WHY)</h2>
+
+            <div class="hero-quote">
+                <span class="emoji">🔍</span>
+                "Is your team breaking stones or building a temple?"
+                <div class="author">— The Purpose Question</div>
+            </div>
+
+            <h2 class="subsection-title">1. Define Your PURPOSE</h2>
+            <div class="concept-box">
+                <strong>What is Purpose?</strong>
+                <p>Purpose is <span class="highlight">WHY your company exists</span> - beyond just making money. It's what gives meaning to your work and attracts the right people.</p>
+            </div>
+
+            <div class="example-box">
+                <strong>💡 Sanjeev's Personal Journey</strong>
+                <p>"I used technology to grow a small Agarbatti business by 100x with a 20-acre plant and 600 customers in 50+ countries (Estd. 1991). I was selling technology but... NOT USING technology myself. I was disconnected from my WHY!"</p>
+                <p style="margin-top: 10px; font-style: italic;">This realization led to creating CEOITBOX and MBAI - helping Indian businesses leverage technology and systems for exponential growth.</p>
+            </div>
+
+            <div class="tool-box">
+                <h4>🤖 AI Tool: Create Your Purpose Video</h4>
+                <p><strong>Step 1:</strong> Clarify your purpose statement in writing</p>
+                <p><strong>Step 2:</strong> Use an LLM with this prompt:</p>
+                <code style="display: block; padding: 15px; margin: 15px 0; white-space: pre-wrap; background: #fff;">"Create a 60-second video script that explains our company's purpose to [audience]. Structure it as: 1) Hook (problem or aspiration), 2) Who we are, 3) Our purpose and how we deliver it, 4) Emotional closing line plus call-to-action. Write it in spoken language, short sentences, conversational tone."</code>
+                <p><strong>Step 3:</strong> Use video tools: heygen.com | invideo.io | Google VIDS</p>
+            </div>
+
+            <div class="concept-box">
+                <strong>The Tests for a Strong Purpose:</strong>
+                <ul>
+                    <li>✓ Is it aspirational and inspiring?</li>
+                    <li>✓ Does it attract the right people?</li>
+                    <li>✓ Can you communicate it in 60 seconds?</li>
+                    <li>✓ Does it go beyond just making money?</li>
+                </ul>
+            </div>
+
+            <h2 class="subsection-title">2. Establish CORE VALUES</h2>
+            <div class="concept-box">
+                <strong>Core Values = संस्कार for Your Company</strong>
+                <p>Core values are the behavioral DNA of your company. They guide decision-making, set boundaries, ensure consistency, and build cultural identity.</p>
+            </div>
+
+            <div class="framework-card">
+                <h3>How to Create Core Values</h3>
+                <div style="margin: 20px 0;">
+                    <strong style="color: #4caf50;">Question 1: What do you LIKE about your team?</strong>
+                    <ul>
+                        <li>Leadership skills</li>
+                        <li>Loyalty & Dedication</li>
+                        <li>Responsibility & Commitment</li>
+                        <li>Discipline</li>
+                    </ul>
+                </div>
+                <div style="margin: 20px 0;">
+                    <strong style="color: #f44336;">Question 2: What do you DON'T LIKE about your team?</strong>
+                    <ul>
+                        <li>Lack of trust & accountability</li>
+                        <li>Laid back attitude</li>
+                        <li>Not being proactive</li>
+                        <li>Negligence</li>
+                        <li>Resistance to upgradation</li>
+                        <li>Easily discouraged</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 20px;"><strong>From these lists, extract 3-5 core values that represent who you want to be.</strong></p>
+            </div>
+
+            <div class="tool-box">
+                <h4>🔗 Core Value Creator Tool</h4>
+                <p>Use the AI-powered Core Value Creator shared in session resources to generate values based on your input.</p>
+            </div>
+
+            <div class="concept-box">
+                <strong>Important Distinction</strong>
+                <p>When you use your <span class="highlight">Energy, Ethics, and Skills</span> - it's <strong>EARNING money</strong>.</p>
+                <p>Otherwise, it's just <strong>MAKING money</strong>.</p>
+                <p style="margin-top: 10px; font-style: italic;">The difference matters for long-term fulfillment and success.</p>
+            </div>
+
+            <h2 class="subsection-title">3. Craft Your BRAND PROMISE / USP</h2>
+            <div class="warning-box">
+                <strong>⚠️ TWO WORDS ARE NOT ALLOWED:</strong>
+                <p style="margin-top: 10px; font-size: 1.1em;">❌ "Quality" and ❌ "Value"</p>
+                <p style="margin-top: 10px;">Everyone claims these. They're meaningless. Your promise must be SPECIFIC and UNIQUE.</p>
+            </div>
+
+            <div class="framework-card">
+                <h3>The 4 Tests for a Strong Brand Promise</h3>
+                <ol style="line-height: 2;">
+                    <li><strong>The 80/20 Rule:</strong> Focus strictly on the 20% of customers delivering 80% of value</li>
+                    <li><strong>Singular Differentiator:</strong> One clear message that separates you from competition</li>
+                    <li><strong>The Litmus Test:</strong>
+                        <ul>
+                            <li>Does it ATTRACT your core customers?</li>
+                            <li>Does it EMPOWER your sales team?</li>
+                            <li>Can you uniquely DELIVER on it?</li>
+                        </ul>
+                    </li>
+                    <li><strong>No Generic Words:</strong> Avoid "quality", "value", "best", "trusted"</li>
+                </ol>
+            </div>
+
+            <div class="example-box">
+                <strong>Examples of Strong Brand Promises:</strong>
+                <ul>
+                    <li>"We help Indian manufacturers scale 10x using AI-powered systems without hiring more people"</li>
+                    <li>"Same-day delivery guaranteed or your money back" (Domino's approach)</li>
+                    <li>"Your business plan + implementation in 90 days" (MBAI approach)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- GOALS TAB -->
+        <div id="goals" class="tab-content">
+            <h2 class="section-title">🚀 Section 2: Setting Strategic Goals (THE WHAT)</h2>
+
+            <h2 class="subsection-title">The 3 Horizons of Growth</h2>
+
+            <div class="horizon-card horizon-3">
+                <h4>🔴 HORIZON 3 - Long Term (10-25 years): THE BHAG</h4>
+                <p><strong>BHAG</strong> = Big Hairy Audacious Goal (by Jim Collins & Jerry Porras)</p>
+                <ul>
+                    <li>A compelling goal that stretches your company to achieve greatness</li>
+                    <li>Creates innovation environment</li>
+                    <li>Inspires and stretches the team</li>
+                    <li>Serves a noble purpose</li>
+                </ul>
+                <div class="example-box" style="margin-top: 15px;">
+                    <strong>Example:</strong> Bring 100 Indian companies to Fortune 500 status
+                </div>
+            </div>
+
+            <div class="horizon-card horizon-2">
+                <h4>🟠 HORIZON 2 - Medium Term (3-5 years): THE VISION</h4>
+                <p>Defines where your company is headed in the next 3-5 years</p>
+                <ul>
+                    <li>Revenue and profit targets</li>
+                    <li>Geographical expansion plans</li>
+                    <li>Adjacent product/service areas</li>
+                    <li>Market position goals</li>
+                </ul>
+                <div class="example-box" style="margin-top: 15px;">
+                    <strong>Example:</strong><br>
+                    Target Date: March 31, 2028<br>
+                    Revenue: ₹50 Cr | Profit: ₹25 Cr<br>
+                    Territories: India, Dubai, UK, Nepal & Sri Lanka
+                </div>
+            </div>
+
+            <div class="horizon-card horizon-1">
+                <h4>🟢 HORIZON 1 - Short Term (12 months): THE PLAN</h4>
+                <p>Results needed in the next 12 months</p>
+                <ul>
+                    <li>Annual revenue target</li>
+                    <li>Annual profit target</li>
+                    <li>Key milestones to achieve</li>
+                    <li>Systems to implement</li>
+                </ul>
+                <div class="example-box" style="margin-top: 15px;">
+                    <strong>Example:</strong><br>
+                    Target Date: March 31, 2027<br>
+                    Revenue: ₹12 Cr | Profit: ₹6 Cr<br>
+                    Implement: CRM + Business Compass + Social Media Strategy
+                </div>
+            </div>
+
+            <div class="hero-quote">
+                <span class="emoji">🚀</span>
+                "10x is EASIER than 2x"
+                <div class="author">— The Strategy Revolution</div>
+            </div>
+
+            <h2 class="subsection-title">Why 10x is Easier Than 2x</h2>
+            <div class="concept-box">
+                <strong>The Game-Changing Insight:</strong>
+                <p style="margin-top: 10px;"><strong>When you target 2x growth:</strong></p>
+                <ul>
+                    <li>You follow the same linear path</li>
+                    <li>You do more of what you're already doing</li>
+                    <li>You work on the 80% fluff that gives only 20% results</li>
+                    <li>You work harder, not smarter</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>When you target 10x growth:</strong></p>
+                <ul>
+                    <li>You CANNOT use the same approach</li>
+                    <li>You're forced to eliminate the 80% waste</li>
+                    <li>You focus ONLY on the 20% that drives 80% results</li>
+                    <li>You completely transform your strategy</li>
+                    <li>You shift from "HOW" to "WHO" - delegation becomes necessary</li>
+                    <li>You think one-to-many instead of one-to-one</li>
+                    <li>You create leverage through systems, technology, and people</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <strong>Real Example from Session:</strong>
+                <p>"If your current turnover is ₹100 Cr and someone says make it ₹200-300 Cr vs ₹1500 Cr - will you do the same thing?</p>
+                <p style="margin-top: 10px;">For ₹1500 Cr, you know what you're doing now won't work. You'll need a different strategy. Maybe one-to-many marketing, events where you call 100 clients at once instead of meeting one at a time, dealers/distributors/franchises, product improvements...</p>
+                <p style="margin-top: 10px;"><strong>Your entire approach changes. That's why 10x is easier - it forces transformation.</strong></p>
+            </div>
+
+            <h2 class="subsection-title">Actions & Initiatives for Each Horizon</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Horizon</th>
+                        <th>Key Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Long-term (H3)</strong></td>
+                        <td>
+                            • Tie up with organizations like Bhagwani Foundation<br>
+                            • Train business school students<br>
+                            • Create programs for smaller businesses
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Medium-term (H2)</strong></td>
+                        <td>
+                            • Build team of consultants (can't be only one)<br>
+                            • Implement systems & automation<br>
+                            • Strengthen social media presence<br>
+                            • Better feedback mechanism<br>
+                            • Develop structured processes
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Short-term (H1)</strong></td>
+                        <td>
+                            • Implement CRM system<br>
+                            • Deploy Business Compass<br>
+                            • Create social media content calendar<br>
+                            • Develop training manual<br>
+                            • Set up review processes
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2 class="subsection-title">Quarterly Planning Framework</h2>
+            <div class="framework-card">
+                <h3>The 4 Elements of Quarterly Planning</h3>
+                <ol style="line-height: 2;">
+                    <li><strong>Define Critical Number:</strong> The ONE metric that drives quarterly success</li>
+                    <li><strong>Set 3-5 Priorities:</strong> Clear, focused objectives that move the needle</li>
+                    <li><strong>Create a Theme:</strong> Make it memorable and motivating</li>
+                    <li><strong>Plan Celebration:</strong> How will you reward success?</li>
+                </ol>
+            </div>
+
+            <div class="example-box">
+                <strong>Example Quarter Plan (from session):</strong>
+                <ul>
+                    <li><strong>Theme:</strong> "Growth Warriors Quarter" or "Scale Sprint Q1"</li>
+                    <li><strong>Critical Number:</strong> Enroll 60 companies</li>
+                    <li><strong>Priorities:</strong>
+                        <ul>
+                            <li>Conduct workshops for 500 people</li>
+                            <li>Complete 100 consulting meetings</li>
+                            <li>Create consulting handbook</li>
+                            <li>Organize 2 forum events</li>
+                            <li>Launch audit system</li>
+                        </ul>
+                    </li>
+                    <li><strong>Celebration:</strong> Amazon vouchers + Team outing when target achieved</li>
+                </ul>
+            </div>
+
+            <h2 class="subsection-title">Critical Numbers & Drivers</h2>
+            <div class="concept-box">
+                <strong>What are Critical Numbers?</strong>
+                <p>Key metrics you watch daily, weekly, or monthly to ensure you're on track for goals.</p>
+            </div>
+
+            <div class="framework-grid">
+                <div class="framework-card">
+                    <h3>Revenue Drivers</h3>
+                    <ul>
+                        <li>Number of leads generated</li>
+                        <li>Conversion rates</li>
+                        <li>Average deal size</li>
+                        <li>Customers enrolled</li>
+                    </ul>
+                </div>
+                <div class="framework-card">
+                    <h3>Reputation Drivers</h3>
+                    <ul>
+                        <li><strong>Employees:</strong> Engagement scores</li>
+                        <li><strong>Customers:</strong> NPS, testimonials</li>
+                        <li><strong>Shareholders:</strong> ROI, profits</li>
+                        <li><strong>Suppliers:</strong> Partnership satisfaction</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tool-box">
+                <h4>📊 Color Coding for Critical Numbers</h4>
+                <p><strong style="color: #4caf50;">🟢 Green:</strong> On track (e.g., 500 workshop attendees target met)</p>
+                <p><strong style="color: #ff9800;">🟡 Yellow:</strong> Warning zone (e.g., 400 attendees - need to push)</p>
+                <p><strong style="color: #f44336;">🔴 Red:</strong> Critical (e.g., 200 attendees - won't meet quarterly target)</p>
+            </div>
+
+            <h2 class="subsection-title">Strategic Trend Analysis (SWOT)</h2>
+            <div class="framework-card">
+                <h3>Analyze Your Business Environment</h3>
+                <p><strong>Strengths:</strong> What you do well → Capitalize on these</p>
+                <p><strong>Weaknesses:</strong> What needs improvement → Address these</p>
+                <p><strong>Opportunities:</strong> External factors you can leverage</p>
+                <p><strong>Threats:</strong> External challenges to prepare for</p>
+            </div>
+
+            <div class="example-box">
+                <strong>CEOITBOX Example (from session):</strong>
+                <ul>
+                    <li><strong>Strengths:</strong> Multi-domain expertise, strong implementation team, technology development</li>
+                    <li><strong>Weaknesses:</strong> Limited consultant bandwidth, zoom engagement challenges</li>
+                    <li><strong>Opportunities:</strong> AI adoption boom, cloud computing growth, businesses moving from spreadsheets to systems</li>
+                    <li><strong>Threats:</strong> Competition, rapid technology changes</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TRACKING TAB -->
+        <div id="tracking" class="tab-content">
+            <h2 class="section-title">📊 Section 3: Keeping on Track (THE HOW)</h2>
+
+            <div class="warning-box">
+                <strong>⚠️ CRITICAL TRUTH:</strong>
+                <p style="margin-top: 10px; font-size: 1.1em;">Most business plans fail because there's NO TRACKING. Without regular reviews, plans become just documents sitting in drawers.</p>
+            </div>
+
+            <h2 class="subsection-title">The Review Rhythm</h2>
+
+            <div class="horizon-card horizon-1">
+                <h4>✅ DAILY HUDDLE (10-15 minutes)</h4>
+                <p><strong>Purpose:</strong> Quick sync to maintain momentum</p>
+                <p><strong>Format:</strong> Physical or Zoom</p>
+                <p><strong>What to Cover:</strong></p>
+                <ul>
+                    <li>Yesterday's accomplishments</li>
+                    <li>Today's stuck points / issues</li>
+                    <li>Today's plan</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Benefits:</strong></p>
+                <ul>
+                    <li>✓ Increases accountability</li>
+                    <li>✓ Eliminates communication gaps</li>
+                    <li>✓ Enables team planning</li>
+                    <li>✓ Catches problems early</li>
+                </ul>
+            </div>
+
+            <div class="horizon-card horizon-2">
+                <h4>📅 WEEKLY REVIEW (2-3 hours)</h4>
+                <p><strong>Who:</strong> Department heads + key team members</p>
+                <p><strong>What to Review:</strong></p>
+                <ul>
+                    <li>Critical numbers and KPIs</li>
+                    <li>Progress toward quarterly goals</li>
+                    <li>Issues and bottlenecks</li>
+                    <li>Wins to celebrate</li>
+                    <li>Course corrections needed</li>
+                </ul>
+            </div>
+
+            <div class="hero-quote" style="font-size: 1.1em;">
+                <strong>Success is never a straight line!</strong>
+                <p style="margin-top: 20px;">What people think: ━━━━━━━━→</p>
+                <p>What it really is: ⤴⤵⤴⤵⤴⤵⤴→</p>
+            </div>
+
+            <h2 class="subsection-title">Implementation Status Check</h2>
+            <div class="concept-box">
+                <strong>Who Has Started Daily Meetings?</strong>
+                <p style="margin-top: 10px;">During the session check-in:</p>
+                <ul>
+                    <li>✅ Umesh Pawa - Started</li>
+                    <li>✅ Varun Todi - Started</li>
+                    <li>✅ Shubham - Started</li>
+                    <li>✅ Dinesh - Started</li>
+                    <li>✅ Murali Krishna - Started</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <strong>For Those Planning "Next Week":</strong>
+                <p style="margin-top: 10px;">"What delay? Already you were delayed by one week. Start from TOMORROW - कल से start हो जाए, perfect नी योग!"</p>
+                <p style="margin-top: 10px; font-style: italic;">— Sanjeev Jain's firm instruction to participants</p>
+            </div>
+
+            <div class="action-box">
+                <strong>IMMEDIATE REQUIREMENT:</strong> All participants MUST start daily meetings using Business Compass by next week. The team will be checking and reviewing compliance seriously.
+            </div>
+        </div>
+
+        <!-- COMPASS TAB -->
+        <div id="compass" class="tab-content">
+            <h2 class="section-title">🧭 Business Compass - Your Command Center</h2>
+
+            <div class="concept-box">
+                <strong>What is Business Compass?</strong>
+                <p>A comprehensive web-based system that helps you track and manage your entire business plan in one place.</p>
+            </div>
+
+            <h2 class="subsection-title">Core Features</h2>
+            <div class="framework-grid">
+                <div class="tool-box">
+                    <h4>📝 Daily Compass</h4>
+                    <p>Team members submit daily reports:</p>
+                    <ul>
+                        <li>Yesterday's accomplishments</li>
+                        <li>Today's stuck points/issues</li>
+                        <li>Today's plan</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Benefit:</strong> Creates accountability and visibility</p>
+                </div>
+
+                <div class="tool-box">
+                    <h4>👥 Team Structure</h4>
+                    <p>Define organizational hierarchy:</p>
+                    <ul>
+                        <li>Add team members</li>
+                        <li>Set reporting relationships</li>
+                        <li>Assign departments</li>
+                        <li>Create roles</li>
+                    </ul>
+                </div>
+
+                <div class="tool-box">
+                    <h4>📋 Jobs & KRAs</h4>
+                    <p>Clear role definitions:</p>
+                    <ul>
+                        <li>Job descriptions</li>
+                        <li>Key Result Areas (KRAs)</li>
+                        <li>KPIs for each role</li>
+                        <li>Daily/weekly/monthly tasks</li>
+                    </ul>
+                </div>
+
+                <div class="tool-box">
+                    <h4>🤝 Meeting Management</h4>
+                    <p>Organize & document meetings:</p>
+                    <ul>
+                        <li>Create meeting schedules</li>
+                        <li>Set default members</li>
+                        <li>View all reports in one place</li>
+                        <li>Track attendance</li>
+                        <li>Save meeting history</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2 class="subsection-title">Setup Process (As Demonstrated)</h2>
+
+            <div class="framework-card">
+                <h3>Step 1: Team Structure Setup</h3>
+                <ol>
+                    <li>Go to <strong>Setup → Team</strong></li>
+                    <li>Add all team members with email IDs</li>
+                    <li>Assign departments (HR, Sales, Operations, etc.)</li>
+                    <li>Set "Reports To" - who reports to whom</li>
+                    <li>Save changes</li>
+                </ol>
+            </div>
+
+            <div class="framework-card">
+                <h3>Step 2: Meeting Creation</h3>
+                <ol>
+                    <li>Go to <strong>Setup → Settings</strong></li>
+                    <li>Click "Create Meeting"</li>
+                    <li>Enter meeting name (e.g., "HR Meeting", "Sales Review")</li>
+                    <li>Set time (e.g., 9:30 AM)</li>
+                    <li>Select meeting head (who conducts it)</li>
+                    <li>Add default members</li>
+                    <li>Save meeting</li>
+                </ol>
+            </div>
+
+            <div class="framework-card">
+                <h3>Step 3: Daily Meeting Process</h3>
+                <p><strong>For HOD/Manager:</strong></p>
+                <ol>
+                    <li>Go to <strong>Daily Compass</strong></li>
+                    <li>Select your meeting from dropdown</li>
+                    <li>View all team member reports automatically</li>
+                    <li>See: Accomplishments, Stuck Points, Today's Plan</li>
+                    <li>Add tasks, issues, or feedback if needed</li>
+                    <li>Mark attendance</li>
+                    <li>Save meeting - automatically goes to history</li>
+                </ol>
+
+                <p style="margin-top: 15px;"><strong>For Team Members:</strong></p>
+                <ol>
+                    <li>Go to <strong>Daily Compass</strong></li>
+                    <li>Fill in daily report before meeting</li>
+                    <li>Submit report</li>
+                </ol>
+            </div>
+
+            <div class="framework-card">
+                <h3>Step 4: Jobs & KRAs Setup</h3>
+                <ol>
+                    <li>Go to <strong>Setup → Jobs</strong></li>
+                    <li>Create job title (e.g., "HR Head", "Sales Manager")</li>
+                    <li>Define KRAs for this role</li>
+                    <li>Set KPIs and targets</li>
+                    <li>Mark if daily/weekly/monthly task</li>
+                    <li>Assign job to team member</li>
+                </ol>
+                <p style="margin-top: 10px;"><em>Note: KRAs marked as daily/weekly will automatically appear in team member's daily report</em></p>
+            </div>
+
+            <h2 class="subsection-title">File Upload Integration</h2>
+            <div class="tool-box">
+                <h4>☁️ Cloudinary Setup (Step-by-Step from Session)</h4>
+                <ol style="line-height: 2;">
+                    <li>Visit <strong>cloudinary.com</strong></li>
+                    <li>Click "Sign Up" → Continue with Google</li>
+                    <li>Complete registration questions (skip optional ones)</li>
+                    <li>Go to <strong>Dashboard → Product Environment</strong></li>
+                    <li>Copy your <strong>Cloud Name</strong></li>
+                    <li>Go to <strong>Settings → Access Keys</strong></li>
+                    <li>Copy <strong>API Key</strong></li>
+                    <li>Click <strong>API Secret</strong> → Enter confirmation code from email → Copy secret</li>
+                    <li>In Business Compass: <strong>Setup → Organization → File Upload Settings</strong></li>
+                    <li>Paste: Cloud Name, API Key, API Secret</li>
+                    <li>Click <strong>Update Settings</strong></li>
+                    <li>File upload option now enabled in daily reports! ✅</li>
+                </ol>
+            </div>
+
+            <h2 class="subsection-title">Key Questions Addressed</h2>
+
+            <div class="example-box">
+                <strong>Q (Mohit Jain):</strong> We have a scoring system for daily tasks with weekly review. Can Business Compass integrate this?
+                <br><br>
+                <strong>A (Sanjeev):</strong> Focus on results, not individual tasks. KPIs should be defined in job descriptions. Repetitive tasks can be marked in KRA and will show in daily/weekly reports automatically. System emphasizes outcomes over activities. Week target vs actual gives you the score automatically.
+            </div>
+
+            <div class="example-box">
+                <strong>Q (Sanyam Jain):</strong> Team of 2-3 people not following up properly. Who should be DM?
+                <br><br>
+                <strong>A (Sanjeev):</strong> Anyone can be DM - this is new for everyone, even we're building it. Contact Kundan or Abhishek from our team for implementation support. Any time you face problems, we'll support.
+            </div>
+
+            <div class="example-box">
+                <strong>Q (Karan Gupta):</strong> Should team leaders report for whole team or just themselves?
+                <br><br>
+                <strong>A (Anuj):</strong> Each individual member reports for themselves. The leader then sees all reports in their meeting dashboard.
+            </div>
+
+            <div class="action-box">
+                <strong>Support Available:</strong> For any Business Compass setup issues, connect with Kundan or Abhishek from the CEOITBOX team. They will provide hands-on implementation assistance.
+            </div>
+        </div>
+
+        <!-- AI TOOLS TAB -->
+        <div id="ai-tools" class="tab-content">
+            <h2 class="section-title">🤖 AI Tools for Business Efficiency</h2>
+
+            <div class="hero-quote" style="font-size: 1.1em;">
+                <span class="emoji">💡</span>
+                "आपके पास बहुत power है AI आने के बाद. Use it in the correct way!"
+                <div class="author">— Sujit Kumar</div>
+            </div>
+
+            <h2 class="subsection-title">Personal AI Assistant (Browser-based)</h2>
+
+            <div class="tool-box">
+                <h4>📧 Email Management</h4>
+                <p><strong>Use Case 1:</strong> Long email received</p>
+                <code>Command: "Summarize this email"</code>
+                <p style="margin-top: 10px;">AI reads the email and gives concise summary</p>
+
+                <p style="margin-top: 15px;"><strong>Use Case 2:</strong> Need to reply</p>
+                <code>Command: "What should I reply to this email?" + Give context</code>
+                <p style="margin-top: 10px;">AI suggests professional response</p>
+            </div>
+
+            <div class="tool-box">
+                <h4>📖 Understanding Content</h4>
+                <p>Select any word or sentence in browser</p>
+                <code>Command: "What is the meaning of this?"</code>
+                <p style="margin-top: 10px;">Instant definitions and explanations</p>
+            </div>
+
+            <div class="hero-quote" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <span class="emoji">🎯</span>
+                THE GAME CHANGER: AI Data Analysis
+                <div class="author" style="color: #fff;">This demo blew everyone's mind!</div>
+            </div>
+
+            <div class="tool-box" style="border-color: #f093fb; background: #fff0f5;">
+                <h4>📊 The 70,000 Row Demo</h4>
+                <p><strong>Scenario:</strong> Google Sheet with 70,000 rows of employee data</p>
+                
+                <div style="margin: 20px 0; padding: 15px; background: white; border-radius: 8px;">
+                    <p><strong>Normal Approach:</strong></p>
+                    <ul>
+                        <li>Google Sheet hangs with this much data</li>
+                        <li>Creating pivot table: 3-5 minutes (if it works)</li>
+                        <li>Creating dashboard: 30+ minutes for expert</li>
+                    </ul>
+                </div>
+
+                <div style="margin: 20px 0; padding: 15px; background: #e8f5e9; border-radius: 8px;">
+                    <p><strong>With AI Assistant (Claude in browser):</strong></p>
+                    <ol style="line-height: 2;">
+                        <li>Ask: "How many departments are here?"
+                            <br>→ AI analyzes 70,000 rows instantly: "You have 12 departments"</li>
+                        <li>Ask: "Create a pivot table showing employees by department"
+                            <br>→ AI takes control of screen, creates pivot in seconds</li>
+                        <li>Ask: "Build a dashboard with red, black, white theme showing top employees, average salary, department breakdown, and graphs"
+                            <br>→ AI creates complete professional dashboard in 3-4 minutes!</li>
+                    </ol>
+                </div>
+
+                <p style="margin-top: 15px; font-size: 1.1em; color: #c62828;"><strong>Total Time: 4 minutes vs 30+ minutes manually</strong></p>
+            </div>
+
+            <div class="concept-box">
+                <strong>Key Insight:</strong>
+                <p>The AI assistant isn't just answering questions - it's actually DOING the work. It can take control of your screen, write code, create visualizations, and deliver finished outputs.</p>
+            </div>
+
+            <h2 class="subsection-title">Prompt Engineering Techniques</h2>
+
+            <div class="framework-card">
+                <h3>Technique 1: Role-Based Prompting</h3>
+                <p><strong>Format:</strong> "I want you to act as a..."</p>
+                <div class="example-box" style="margin-top: 15px;">
+                    "Act as a seasoned Indian business advisor. Help me review my business, identify where I'm losing time or money, and suggest 3 high-impact improvements using systems or AI. My goal is to scale without getting trapped in daily operations."
+                </div>
+                <p style="margin-top: 10px;"><strong>Why it works:</strong> Assigns a specific role/persona to get expert-level, context-aware responses</p>
+            </div>
+
+            <div class="framework-card">
+                <h3>Technique 2: Challenge-Based Prompting</h3>
+                <p><strong>Format:</strong> Present a real business challenge and ask for solutions</p>
+                <div class="example-box" style="margin-top: 15px;">
+                    "My retail store is getting footfall but low conversions. What are 5 things I can change in my sales approach, display, or offers to improve conversions?"
+                </div>
+                <p style="margin-top: 10px;"><strong>Why it works:</strong> AI generates practical solutions, options, and action plans for specific scenarios</p>
+            </div>
+
+            <h2 class="subsection-title">Tools Demonstrated & Mentioned</h2>
+
+            <div class="framework-grid">
+                <div class="tool-box">
+                    <h4>🔍 Search & Research</h4>
+                    <ul>
+                        <li><strong>Perplexity:</strong> AI-powered search with sources</li>
+                        <li><strong>Claude Browser:</strong> Personal AI assistant with screen control</li>
+                    </ul>
+                </div>
+
+                <div class="tool-box">
+                    <h4>🎬 Video Creation</h4>
+                    <ul>
+                        <li><strong>HeyGen.com:</strong> AI video generation with avatars</li>
+                        <li><strong>InVideo.io:</strong> Video creation from text</li>
+                        <li><strong>Google VIDS:</strong> Google's video tool</li>
+                    </ul>
+                </div>
+
+                <div class="tool-box">
+                    <h4>🌐 Browsers</h4>
+                    <ul>
+                        <li><strong>Comment Browser:</strong> AI-powered (same as Edge system)</li>
+                        <li><strong>Arc Browser:</strong> Productivity-focused</li>
+                    </ul>
+                </div>
+
+                <div class="tool-box">
+                    <h4>📊 Data Analysis</h4>
+                    <ul>
+                        <li><strong>Claude (browser mode):</strong> Can control screen, create visualizations</li>
+                        <li><strong>ChatGPT:</strong> Data analysis capabilities</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="action-box">
+                <strong>Practice Exercise:</strong> Take any of your business data (sales, inventory, customer list) and try asking AI to analyze it. Start with simple questions, then get more complex. You'll be amazed!
+            </div>
+        </div>
+
+        <!-- ACTION ITEMS TAB -->
+        <div id="action" class="tab-content">
+            <h2 class="section-title">✅ Your Immediate Action Items</h2>
+
+            <div class="hero-quote">
+                <span class="emoji">🎯</span>
+                "Your assignment is simple: IMPLEMENT."
+                <p style="margin-top: 15px; font-size: 0.8em;">No more "I'll start next week." Start TODAY.</p>
+            </div>
+
+            <div class="checklist">
+                <h3>🔥 IMMEDIATE (This Week)</h3>
+                
+                <div class="checklist-item">
+                    <strong>1. START DAILY MEETINGS TOMORROW</strong>
+                    Not next week. TOMORROW. Use Business Compass. The team will be checking compliance seriously.
+                </div>
+
+                <div class="checklist-item">
+                    <strong>2. COMPLETE BUSINESS COMPASS SETUP</strong>
+                    • Add all team members with reporting structure<br>
+                    • Create at least 2 meetings (daily huddle + weekly review)<br>
+                    • Define jobs and KRAs for key roles<br>
+                    • Setup Cloudinary for file uploads<br>
+                    • Test the system with your first daily meeting
+                </div>
+
+                <div class="checklist-item">
+                    <strong>3. DEFINE YOUR PURPOSE STATEMENT</strong>
+                    Use the framework and AI tools shared. Write it down. Test it with the 60-second rule.
+                </div>
+
+                <div class="checklist-item">
+                    <strong>4. CREATE CORE VALUES</strong>
+                    List what you like/don't like in your team. Extract 3-5 core values. Use the Core Value Creator tool.
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>📅 THIS MONTH (February 2026)</h3>
+                
+                <div class="checklist-item">
+                    <strong>5. SET YOUR 3 HORIZONS</strong>
+                    • Long-term BHAG (10-25 years)<br>
+                    • Medium-term Vision (3-5 years)<br>
+                    • Short-term Plan (12 months with specific numbers)
+                </div>
+
+                <div class="checklist-item">
+                    <strong>6. CRAFT YOUR BRAND PROMISE</strong>
+                    The ONE thing that makes you different. Remember: NO "quality" or "value". Must pass the 4 tests.
+                </div>
+
+                <div class="checklist-item">
+                    <strong>7. CREATE Q1 2026 PLAN</strong>
+                    • Define your critical number<br>
+                    • Set 3-5 priorities<br>
+                    • Create a memorable theme<br>
+                    • Plan your celebration for success
+                </div>
+
+                <div class="checklist-item">
+                    <strong>8. IMPLEMENT WEEKLY REVIEW RHYTHM</strong>
+                    Schedule recurring 2-3 hour weekly review with department heads. First one by next week.
+                </div>
+            </div>
+
+            <div class="checklist">
+                <h3>🚀 ONGOING (Build the Habit)</h3>
+                
+                <div class="checklist-item">
+                    <strong>9. TRACK CRITICAL NUMBERS WEEKLY</strong>
+                    Use the color-coding system: Green/Yellow/Red. Make it visible to the whole team.
+                </div>
+
+                <div class="checklist-item">
+                    <strong>10. START USING AI TOOLS DAILY</strong>
+                    • Try Claude browser assistant for data analysis<br>
+                    • Practice prompt engineering<br>
+                    • Use AI for email management<br>
+                    • Experiment with video creation tools
+                </div>
+
+                <div class="checklist-item">
+                    <strong>11. DOCUMENT YOUR SYSTEMS</strong>
+                    Begin systematizing before automating. Write down what you do, then improve it.
+                </div>
+
+                <div class="checklist-item">
+                    <strong>12. DO YOUR SWOT ANALYSIS</strong>
+                    Strengths, Weaknesses, Opportunities, Threats. Review quarterly and adapt strategy.
+                </div>
+            </div>
+
+            <h2 class="subsection-title">📚 Resources & Support</h2>
+
+            <div class="tool-box">
+                <h4>📥 Downloads & Tools</h4>
+                <ul>
+                    <li><strong>Make Millions Workbook:</strong> Download from session materials</li>
+                    <li><strong>Business Compass:</strong> Access at your assigned URL</li>
+                    <li><strong>Core Value Creator:</strong> Link shared in session resources</li>
+                    <li><strong>Ikigai Framework:</strong> cbxit.in/ikigai</li>
+                    <li><strong>Day 1 Reference:</strong> cbxsujit.github.io/mbai36day1/</li>
+                </ul>
+            </div>
+
+            <div class="tool-box" style="background: #fff3e0; border-color: #ff9800;">
+                <h4>🆘 Getting Help</h4>
+                <ul>
+                    <li><strong>Technical Issues:</strong> Raise ticket on helpdesk</li>
+                    <li><strong>Implementation Support:</strong> Email for assistance</li>
+                    <li><strong>Business Compass Setup:</strong> Contact Kundan or Abhishek</li>
+                    <li><strong>General Questions:</strong> Ask in group or email team</li>
+                </ul>
+            </div>
+
+            <h2 class="subsection-title">💬 Key Quotes to Remember</h2>
+
+            <div class="framework-grid">
+                <div class="quote-inline">
+                    "बिना नक्शे के इमारत नहीं बनती"<br>
+                    (You can't build a building without a blueprint)
+                </div>
+
+                <div class="quote-inline">
+                    "Without a business plan that unites action, a vision is just a dream."
+                </div>
+
+                <div class="quote-inline">
+                    "10x is EASIER than 2x"<br>
+                    (Because it forces strategy change)
+                </div>
+
+                <div class="quote-inline">
+                    "We don't rise to the level of our goals, we fall to the level of our systems."<br>
+                    — James Clear
+                </div>
+
+                <div class="quote-inline">
+                    "If every day is a photocopy of yesterday, you cannot create something new."<br>
+                    — Sanjeev Jain
+                </div>
+
+                <div class="quote-inline">
+                    "The PACE of change has never been FASTER, and it will never be SLOW again."
+                </div>
+
+                <div class="quote-inline">
+                    "Greater the Challenge, Greater the Story!"
+                </div>
+
+                <div class="quote-inline">
+                    "Systematic before Automatic"
+                </div>
+            </div>
+
+            <div class="hero-quote" style="margin-top: 40px;">
+                <span class="emoji">🎯</span>
+                BOTTOM LINE
+                <p style="margin-top: 20px; font-size: 0.9em;">You now have:</p>
+                <p style="font-size: 0.8em; margin-top: 10px;">
+                    ✅ Framework for WHY (Purpose, Values, Promise)<br>
+                    ✅ Structure for WHAT (3 Horizons)<br>
+                    ✅ System for HOW (Daily/Weekly tracking)<br>
+                    ✅ AI tools to multiply efficiency<br>
+                    ✅ Business Compass to manage it all
+                </p>
+                <p style="margin-top: 20px; font-size: 0.9em; font-weight: 600;">
+                    Your only job now: IMPLEMENT.
+                </p>
+            </div>
+
+            <div class="warning-box" style="margin-top: 40px; font-size: 1.1em;">
+                <strong>⚠️ ACCOUNTABILITY ALERT</strong>
+                <p style="margin-top: 10px;">The team will be reviewing your progress. Make it count! They're checking who's doing daily meetings, who's set up Business Compass, who's tracking their numbers.</p>
+                <p style="margin-top: 10px;">This isn't optional. This is your business success we're talking about.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p style="color: #fff; font-weight: 600; font-size: 1.2em; margin-bottom: 15px;">CEOITBOX Tech Services LLP</p>
+        <p>MBAI - Master Business with AI | Batch 36</p>
+        <p style="margin-top: 15px;">© 2026 CEOITBOX. All materials protected under Indian Copyright Act 1957</p>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.currentTarget.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
